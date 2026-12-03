@@ -11,7 +11,7 @@ Run one scenario at a time; the owner verifies each before the next starts.
 | 5 | `gh workflow run release.yml --ref next` | pre-release `v1.0.0-alpha.1`, three `.pyz` files, version matches, `gh attestation verify` passes | passed 2026-12-03 after fix #6, verified by owner |
 | 6 | PR `next` -> `main` `chore: release 1.0.0`, merge commit | `v1.0.0` with files; back-merge reminder in run summary; `next` still exists | passed 2026-12-03 (PR #9, second attempt), verified by owner |
 | 7 | Back-merge; `feat:` PR into `next`; prerelease | `v1.1.0-alpha.1`; `main` still exists | passed 2026-12-03 (PRs #11, #13), verified by owner |
-| 8 | `hotfix/*` PR into `main` with `fix:` commits, merge commit; back-merge | `v1.0.1` | not run |
+| 8 | `hotfix/*` PR into `main` with `fix:` commits, merge commit; back-merge | `v1.0.1` | passed 2026-12-03 (PRs #15, #16), verified by owner |
 | 9 | Conflicting change on `next` and in a hotfix | resolved by following CONTRIBUTING.md "If it conflicts" | not run |
 | 10 | `feat!:` PR into `next`; prerelease | `v2.0.0-alpha.1` | not run |
 | 11 | New repo from the template; run `setup-repo.sh` | scenario 1 passes there; first release run publishes nothing | not run |
