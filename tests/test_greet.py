@@ -10,3 +10,6 @@ class GreetTest(unittest.TestCase):
 
     def test_empty_name(self):
         self.assertEqual(greet(""), "Hi, World!")
+
+    def test_name_is_trimmed(self):
+        self.assertEqual(greet("  Ada "), "Hi, Ada!")
