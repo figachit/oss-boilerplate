@@ -2,5 +2,5 @@
 
 
 def greet(name: str) -> str:
-    """Return a greeting for name."""
-    return f"Hello, {name}!"
+    """Return a greeting for name, or for the world if name is empty."""
+    return f"Hello, {name or 'World'}!"

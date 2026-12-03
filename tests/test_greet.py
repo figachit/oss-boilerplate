@@ -7,3 +7,6 @@ from app.greet import greet
 class GreetTest(unittest.TestCase):
     def test_greet(self):
         self.assertEqual(greet("World"), "Hello, World!")
+
+    def test_empty_name(self):
+        self.assertEqual(greet(""), "Hello, World!")
