@@ -1,5 +1,6 @@
 """Guards on repository configuration that GitHub would otherwise only check late."""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -13,6 +14,14 @@ class RepoConfigTest(unittest.TestCase):
         self.assertGreaterEqual(len(files), 4)
         for f in files:
             self.assertNotRegex(f.read_text(), r"pull_request_target|issue_comment|workflow_run", f.name)
+
+    def test_release_tools_are_pinned(self):
+        text = (WORKFLOWS / "release.yml").read_text(encoding="utf-8")
+        packages = re.findall(r"-p (\S+)", text)
+        # Preset 10 needs a newer changelog writer than semantic-release 25 ships.
+        self.assertEqual(sorted(set(packages)), ["@semantic-release/exec@7",
+                         "conventional-changelog-conventionalcommits@9", "semantic-release@25"])
+        self.assertEqual(len(packages), 6)
 
     def test_title_pattern(self):
         self.assertIn("subjectPattern: ^(?![A-Z]).+$", (WORKFLOWS / "pr.yml").read_text(encoding="utf-8"))

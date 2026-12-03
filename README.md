@@ -32,10 +32,12 @@ After every release from `main`, do the [back-merge](CONTRIBUTING.md#back-merge)
 2. Run `scripts/setup-repo.sh OWNER/REPO` with an admin `gh` login. Settings,
    rulesets and labels are not copied by the template. Do any `MANUAL STEP` it
    prints.
-3. Replace the stack-specific parts: `scripts/lint.sh`, `scripts/test.sh`,
+3. Open the **Actions** tab. If a banner says workflows are disabled, enable
+   them; otherwise pushes and pull requests may start nothing.
+4. Replace the stack-specific parts: `scripts/lint.sh`, `scripts/test.sh`,
    `scripts/build.sh <version>` (writes into `dist/`),
    `.github/actions/setup/action.yml`, `app/`, `tests/`.
-4. Update the project and command sections of `AGENTS.md`, `CONTRIBUTING.md`,
+5. Update the project and command sections of `AGENTS.md`, `CONTRIBUTING.md`,
    this README, and the name in `LICENSE`.
 
 `tests/test_repo_config.py` and `tests/test_setup_repo.py` check the workflow

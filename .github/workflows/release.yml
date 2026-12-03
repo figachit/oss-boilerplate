@@ -29,8 +29,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx -y -p semantic-release@25 -p @semantic-release/exec \
-            -p conventional-changelog-conventionalcommits semantic-release --dry-run
+          npx -y -p semantic-release@25 -p @semantic-release/exec@7 \
+            -p conventional-changelog-conventionalcommits@9 semantic-release --dry-run
           if [ -f .release-version ]; then echo "version=$(cat .release-version)" >> "$GITHUB_OUTPUT"; fi
   build:
     needs: version
@@ -76,8 +76,8 @@ jobs:
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx -y -p semantic-release@25 -p @semantic-release/exec \
-            -p conventional-changelog-conventionalcommits semantic-release
+          npx -y -p semantic-release@25 -p @semantic-release/exec@7 \
+            -p conventional-changelog-conventionalcommits@9 semantic-release
   back-merge-reminder:
     needs: publish
     if: github.ref == 'refs/heads/main'
