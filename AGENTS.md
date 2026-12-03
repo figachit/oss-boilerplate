@@ -33,14 +33,13 @@ Run lint and tests before proposing a commit. Report failures; do not hide them.
 - Types: feat, fix, perf, revert, docs, refactor, test, build, ci, chore, style.
 - Imperative, starts lowercase, no trailing period, max 72 characters.
 - Breaking change: `!` in the title and a paragraph starting "BREAKING CHANGE:"
-  at the end of the PR description. Ask the user first. Never use those two
-  words elsewhere in a PR description or commit body.
+  at the end of the PR description. Ask the user first.
 - One logical change per PR.
 
 ## Never touch
 
 - Versions come only from git tags created by CI. Do not edit version fields,
-  `.releaserc.json` or CHANGELOG.md.
+  `release.config.cjs` or CHANGELOG.md.
 - Never create, move or delete tags or releases.
 
 ## CI and security
