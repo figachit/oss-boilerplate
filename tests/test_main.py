@@ -15,10 +15,10 @@ class MainTest(unittest.TestCase):
         return result.stdout.strip()
 
     def test_name_option(self):
-        self.assertEqual(self.run_app("--name", "Ada"), "Hi, Ada!")
+        self.assertEqual(self.run_app("--to", "Ada"), "Hi, Ada!")
 
     def test_default_greeting(self):
         self.assertEqual(self.run_app(), "Hi, World!")
 
     def test_shout_option(self):
-        self.assertEqual(self.run_app("--name", "Ada", "--shout"), "HI, ADA!")
+        self.assertEqual(self.run_app("--to", "Ada", "--shout"), "HI, ADA!")
