@@ -19,3 +19,6 @@ class MainTest(unittest.TestCase):
 
     def test_default_greeting(self):
         self.assertEqual(self.run_app(), "Hello, World!")
+
+    def test_shout_option(self):
+        self.assertEqual(self.run_app("--name", "Ada", "--shout"), "HELLO, ADA!")
