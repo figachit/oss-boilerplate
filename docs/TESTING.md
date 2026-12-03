@@ -1,0 +1,24 @@
+# Workflow rehearsal
+
+Run one scenario at a time; the owner verifies each before the next starts.
+
+| # | Scenario and steps | Expected | Outcome |
+|---|--------------------|----------|---------|
+| 1 | Read back settings and rulesets; push directly to `main` and `next` | settings match the script; both pushes rejected | not run |
+| 2 | Same-repo `feat:` PR into `next`, squash-merge | pr-title, branch-target, guard, lint, unit pass; full tests skipped; commit subject = PR title | not run |
+| 3 | PR titled `Added stuff`; PR into `main`; PR editing CHANGELOG.md | pr-title, branch-target, guard fail respectively | not run |
+| 4 | Add label `run-full-tests` | Ubuntu, Windows, macOS jobs pass | not run |
+| 5 | `gh workflow run release.yml --ref next` | pre-release `v1.0.0-alpha.1`, three `.pyz` files, version matches, `gh attestation verify` passes | not run |
+| 6 | PR `next` -> `main` `chore: release 1.0.0`, merge commit | `v1.0.0` with files; back-merge reminder in run summary; `next` still exists | not run |
+| 7 | Back-merge; `feat:` PR into `next`; prerelease | `v1.1.0-alpha.1`; `main` still exists | not run |
+| 8 | `hotfix/*` PR into `main`, squash `fix:`; back-merge | `v1.0.1` | not run |
+| 9 | Conflicting change on `next` and in a hotfix | resolved by following CONTRIBUTING.md "If it conflicts" | not run |
+| 10 | `feat!:` PR into `next`; prerelease | `v2.0.0-alpha.1` | not run |
+| 11 | New repo from the template; run `setup-repo.sh` | scenario 1 passes there; first release run publishes nothing | not run |
+
+## Later, with a second person's account
+
+- [ ] Fork PR into `next`: CI waits for maintainer approval
+- [ ] Fork run has a read-only token and no secrets
+- [ ] The contributor cannot add `run-full-tests` or merge
+- [ ] Maintainer squash-merges the fork PR

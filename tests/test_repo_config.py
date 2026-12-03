@@ -23,3 +23,10 @@ class RepoConfigTest(unittest.TestCase):
 
     def test_shell_scripts_keep_lf_on_windows(self):
         self.assertIn("*.sh text eol=lf", (ROOT / ".gitattributes").read_text())
+
+    def test_claude_md_only_imports_agents(self):
+        self.assertEqual((ROOT / "CLAUDE.md").read_text().strip(), "@AGENTS.md")
+
+    def test_pr_template_cannot_trigger_major(self):
+        text = (ROOT / ".github/pull_request_template.md").read_text()
+        self.assertNotRegex(text, r"(?m)^\s*BREAKING[ -]CHANGE")

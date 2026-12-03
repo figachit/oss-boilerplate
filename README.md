@@ -1,7 +1,45 @@
-# test
+# oss-boilerplate
 
-Dummy project for testing the GitHub contributor workflow.
+Template for new open source projects: a `main` + `next` contributor workflow
+with automated releases. The Python app in `app/` is a dummy that stands in for
+a real one.
 
-Run tests: `python -m unittest`
+> Fork contributions have not been tested yet. See [docs/TESTING.md](docs/TESTING.md).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Commands
+
+```bash
+python -m app                 # run
+scripts/lint.sh               # lint
+scripts/test.sh               # test
+scripts/build.sh 0.0.1        # build into dist/
+```
+
+## How releases work
+
+| Branch | Holds | Release |
+|--------|-------|---------|
+| `next` | all feature and fix PRs | prerelease, started by hand: `gh workflow run release.yml --ref next` |
+| `main` | stable code | automatic on every merge |
+
+After every release from `main`, do the [back-merge](CONTRIBUTING.md#back-merge).
+
+## Start a new project from this template
+
+1. Click **Use this template** (tick **Include all branches** if you like; the
+   script creates a missing `main`).
+2. Run `scripts/setup-repo.sh OWNER/REPO` with an admin `gh` login. Settings,
+   rulesets and labels are not copied by the template. Do any `MANUAL STEP` it
+   prints.
+3. Replace the stack-specific parts: `scripts/lint.sh`, `scripts/test.sh`,
+   `scripts/build.sh <version>` (writes into `dist/`),
+   `.github/actions/setup/action.yml`, `app/`, `tests/`.
+4. Update the project and command sections of `AGENTS.md`, `CONTRIBUTING.md`,
+   this README, and the name in `LICENSE`.
+
+`tests/test_repo_config.py` and `tests/test_setup_repo.py` check the workflow
+files; keep or port them.
+
+## License
+
+[MIT](LICENSE)
