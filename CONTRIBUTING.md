@@ -73,13 +73,38 @@ Squash-merge topic PRs. Merge `next` -> `main` and `main` -> `next` with
 
 ## Releasing
 
-- **Prerelease:** `gh workflow run release.yml --ref next` gives `X.Y.Z-alpha.N`.
-- **Stable:** open a PR `next` -> `main` titled `chore: release X.Y.Z`, merge
-  with a merge commit. The release runs automatically. Then back-merge.
-- **Hotfix** (only after 1.0.0 exists): branch `hotfix/<topic>` from `main`, PR
-  to `main` with a `fix:` title, squash-merge. Then back-merge.
+`next` releases by hand; `main` releases automatically. Versions come from the
+commit titles, and nothing is published without a `feat`, `fix`, `perf` or
+breaking change since the last release.
 
-Until 1.0.0 is released, everything goes to `next`.
+| You need | Do this | You get |
+|----------|---------|---------|
+| Testers to try recent work | Run the release on `next` | pre-release `X.Y.Z-alpha.N` |
+| Everything on `next` shipped as stable | PR `next` -> `main` titled `chore: release X.Y.Z`, **merge commit** | stable `X.Y.Z` |
+| An urgent fix without the unreleased work | `hotfix/<topic>` from `main`, PR to `main` with a `fix:` title, **squash** | stable patch |
+
+To delay a stable release, leave the release PR open. After every stable release
+or hotfix, do the [back-merge](#back-merge). Hotfixes work only after 1.0.0
+exists; until then everything goes to `next`.
+
+### Run a pre-release
+
+- Terminal: `gh workflow run release.yml --ref next`
+- Browser: **Actions** -> **release** -> **Run workflow** -> branch `next`
+
+The run tests on all three systems, calculates the version, builds, attests the
+files, then creates the tag and the GitHub release.
+
+### If a release run fails
+
+Rerun the failed jobs from the run page. A release on `main` can also be started
+by hand: `gh workflow run release.yml --ref main`.
+
+### Release tool versions
+
+`release.yml` pins `semantic-release` and its add-ons to major versions.
+Dependabot does not update these pins; raise them together by hand and try a
+pre-release. An unpinned preset has already broken a release once.
 
 ## Back-merge
 
