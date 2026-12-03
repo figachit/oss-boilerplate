@@ -71,8 +71,12 @@ under the [MIT license](LICENSE).
 
 # Maintainer guide
 
-Squash-merge topic PRs. Merge `next` -> `main` and `main` -> `next` with
-**Create a merge commit**. GitHub cannot enforce this per PR.
+| Pull request | Merge with |
+|--------------|------------|
+| Topic branch -> `next` | **Squash and merge** |
+| Release `next` -> `main` | **Create a merge commit** (the only option on `main`) |
+| Hotfix -> `main` | **Create a merge commit** (the only option on `main`) |
+| Back-merge -> `next` | **Create a merge commit** (GitHub also offers squash: do not use it) |
 
 ## Releasing
 
@@ -84,11 +88,12 @@ breaking change since the last release.
 |----------|---------|---------|
 | Testers to try recent work | Run the release on `next` | pre-release `X.Y.Z-alpha.N` |
 | Everything on `next` shipped as stable | PR `next` -> `main` titled `chore: release X.Y.Z`, **merge commit** | stable `X.Y.Z` |
-| An urgent fix without the unreleased work | `hotfix/<topic>` from `main`, PR to `main` with a `fix:` title, **squash** | stable patch |
+| An urgent fix without the unreleased work | `hotfix/<topic>` from `main`, PR to `main` with a `fix:` title, **merge commit** | stable patch |
 
 To delay a stable release, leave the release PR open. After every stable release
 or hotfix, do the [back-merge](#back-merge). Hotfixes work only after 1.0.0
-exists; until then everything goes to `next`.
+exists; until then everything goes to `next`. Every commit in a hotfix must be a
+Conventional Commit, because each one reaches `main`; the `guard` check enforces it.
 
 ### Run a pre-release
 
@@ -108,13 +113,6 @@ by hand: `gh workflow run release.yml --ref main`.
 `release.yml` pins `semantic-release` and its add-ons to major versions.
 Dependabot does not update these pins; raise them together by hand and try a
 pre-release. An unpinned preset has already broken a release once.
-
-### If the release PR was squashed
-
-`main` then holds one `chore:` commit and nothing is released. Do not force-push.
-Open a second `next` -> `main` PR with the same title and merge it with
-**Create a merge commit**. The files do not change, but the original commits
-reach `main` and the release runs.
 
 ## Back-merge
 

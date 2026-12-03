@@ -103,7 +103,8 @@ class SetupRepoTest(unittest.TestCase):
             self.assertEqual(ruleset["conditions"]["ref_name"]["include"], ["refs/heads/" + name.split("-")[1]])
             self.assertIn("deletion", rules)
             self.assertIn("non_fast_forward", rules)
-            self.assertEqual(rules["pull_request"]["allowed_merge_methods"], ["merge", "squash"])
+            methods = ["merge"] if name == "protect-main" else ["merge", "squash"]
+            self.assertEqual(rules["pull_request"]["allowed_merge_methods"], methods)
             self.assertEqual(rules["pull_request"]["required_approving_review_count"], 0)
             self.assertTrue(rules["pull_request"]["required_review_thread_resolution"])
             got = [c["context"] for c in rules["required_status_checks"]["required_status_checks"]]

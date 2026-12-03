@@ -49,10 +49,10 @@ gh api -X PUT "repos/$repo/private-vulnerability-reporting" --silent ||
 gh label create run-full-tests -R "$repo" --force --color 0E8A16 \
   --description "Run the cross-platform test matrix"
 
-# ruleset <branch> <required check>...
+# ruleset <branch> <allowed merge methods, JSON> <required check>...
 ruleset() {
-  local branch=$1 checks="" check id method=POST path="repos/$repo/rulesets"
-  shift
+  local branch=$1 methods=$2 checks="" check id method=POST path="repos/$repo/rulesets"
+  shift 2
   for check in "$@"; do checks+="${checks:+,}{\"context\":\"$check\"}"; done
   id=$(gh api "repos/$repo/rulesets" --jq ".[] | select(.name == \"protect-$branch\") | .id")
   if [[ -n $id ]]; then method=PUT path="$path/$id"; fi
@@ -72,7 +72,7 @@ ruleset() {
       "require_code_owner_review": false,
       "require_last_push_approval": false,
       "required_review_thread_resolution": true,
-      "allowed_merge_methods": ["merge", "squash"]
+      "allowed_merge_methods": $methods
     }},
     {"type": "required_status_checks", "parameters": {
       "strict_required_status_checks_policy": false,
@@ -84,7 +84,8 @@ JSON
 }
 
 base=(pr-title lint unit guard)
-ruleset main "${base[@]}" branch-target \
+# main takes merge commits only: a squashed release PR would release nothing.
+ruleset main '["merge"]' "${base[@]}" branch-target \
   "full-tests (ubuntu-latest)" "full-tests (windows-latest)" "full-tests (macos-latest)"
-ruleset next "${base[@]}"
+ruleset next '["merge","squash"]' "${base[@]}"
 echo "$repo configured"
