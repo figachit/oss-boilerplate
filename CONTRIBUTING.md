@@ -59,7 +59,7 @@ and a colon, explaining the migration.
 
 1. A maintainer approves the first CI run for external contributors.
 2. Title, lint, unit and guard checks run.
-3. A maintainer may add the `run-full-tests` label for all three operating systems.
+3. A maintainer may add the `run-full-tests` label to test on every configured operating system.
 4. The PR is squash-merged into `next` and ships in the next prerelease, later in
    a stable release.
 
@@ -100,7 +100,7 @@ Conventional Commit, because each one reaches `main`; the `guard` check enforces
 - Terminal: `gh workflow run release.yml --ref next`
 - Browser: **Actions** -> **release** -> **Run workflow** -> branch `next`
 
-The run tests on all three systems, calculates the version, builds, attests the
+The run tests on every configured system, calculates the version, builds, attests the
 files, then creates the tag and the GitHub release.
 
 ### If a release run fails

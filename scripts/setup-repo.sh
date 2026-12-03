@@ -85,7 +85,6 @@ JSON
 
 base=(pr-title lint unit guard)
 # main takes merge commits only: a squashed release PR would release nothing.
-ruleset main '["merge"]' "${base[@]}" branch-target \
-  "full-tests (ubuntu-latest)" "full-tests (windows-latest)" "full-tests (macos-latest)"
+ruleset main '["merge"]' "${base[@]}" branch-target full-tests-result
 ruleset next '["merge","squash"]' "${base[@]}"
 echo "$repo configured"
