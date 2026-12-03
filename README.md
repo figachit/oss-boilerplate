@@ -40,6 +40,12 @@ After every release from `main`, do the [back-merge](CONTRIBUTING.md#back-merge)
 5. Update the project and command sections of `AGENTS.md`, `CONTRIBUTING.md`,
    this README, and the name in `LICENSE`.
 
+Full tests and release builds run on Ubuntu, Windows and macOS. To use fewer,
+set a repository variable, for example:
+`gh variable set FULL_TEST_OS --body '["ubuntu-latest","windows-latest"]'`
+(`gh variable delete FULL_TEST_OS` restores all three). A system left out gets no
+release files.
+
 `tests/test_repo_config.py` and `tests/test_setup_repo.py` check the workflow
 files; keep or port them.
 

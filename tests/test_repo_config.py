@@ -23,6 +23,15 @@ class RepoConfigTest(unittest.TestCase):
                          "conventional-changelog-conventionalcommits@9", "semantic-release@25"])
         self.assertEqual(len(packages), 6)
 
+    def test_os_list_is_a_repo_variable_in_tests_and_build(self):
+        expr = """os: ${{ fromJSON(vars.FULL_TEST_OS || '["ubuntu-latest","windows-latest","macos-latest"]') }}"""
+        for name in ("full-tests.yml", "release.yml"):
+            self.assertIn(expr, (WORKFLOWS / name).read_text(encoding="utf-8"), name)
+
+    def test_matrix_has_one_summary_check(self):
+        text = (WORKFLOWS / "full-tests.yml").read_text(encoding="utf-8")
+        self.assertRegex(text, r"(?s)full-tests-result:\s+needs: full-tests\s+if: always\(\)")
+
     def test_title_pattern(self):
         self.assertIn("subjectPattern: ^(?![A-Z]).+$", (WORKFLOWS / "pr.yml").read_text(encoding="utf-8"))
 
