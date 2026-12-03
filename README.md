@@ -26,8 +26,9 @@ After every release from `main`, do the [back-merge](CONTRIBUTING.md#back-merge)
 
 ## Start a new project from this template
 
-1. Click **Use this template** (tick **Include all branches** if you like; the
-   script creates a missing `main`).
+1. Click **Use this template** and leave **Include all branches** unticked:
+   GitHub gives copied branches unrelated histories, so they could never be
+   merged. The script creates `main` from `next`.
 2. Run `scripts/setup-repo.sh OWNER/REPO` with an admin `gh` login. Settings,
    rulesets and labels are not copied by the template. Do any `MANUAL STEP` it
    prints.

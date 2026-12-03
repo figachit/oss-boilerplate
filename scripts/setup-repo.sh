@@ -21,6 +21,12 @@ for pair in "main next" "next main"; do
   fi
 done
 
+# A template copy made with "Include all branches" gets unrelated branches that cannot be merged.
+gh api "repos/$repo/compare/main...next" --silent || {
+  echo "main and next have no common history (or the comparison failed). Delete one of them and re-run." >&2
+  exit 1
+}
+
 gh api -X PATCH "repos/$repo" --silent \
   -f default_branch=next \
   -F allow_merge_commit=true \

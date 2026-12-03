@@ -19,6 +19,8 @@ with open(os.environ["GH_LOG"], "a") as log:
 path = next((a for a in args if a.startswith("repos/")), "")
 if path == "repos/o/r" and "-X" not in args and os.environ.get("UNREACHABLE"):
     sys.exit(1)
+if "/compare/" in path and os.environ.get("UNRELATED"):
+    sys.exit(1)
 if "/git/ref/heads/" in path:
     branch = path.rsplit("/", 1)[1]
     if branch not in os.environ["BRANCHES"].split():
@@ -63,6 +65,12 @@ class SetupRepoTest(unittest.TestCase):
     def test_unreachable_repo(self):
         result, calls = self.run_script("o/r", UNREACHABLE="1")
         self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.writes(calls), [])
+
+    def test_unrelated_branches(self):
+        result, calls = self.run_script("o/r", UNRELATED="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no common history", result.stderr)
         self.assertEqual(self.writes(calls), [])
 
     def test_creates_main_from_next(self):
