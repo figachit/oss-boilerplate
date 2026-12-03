@@ -45,8 +45,11 @@ starting lowercase, no trailing period.
 | `feat` | new user-facing feature | minor |
 | `fix` | bug fix | patch |
 | `perf` | performance improvement | patch |
-| `revert` | reverting a change | patch |
+| `revert` | reverting a change | patch, see below |
 | `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style` | everything else | none |
+
+Reverts release a patch only if the title is `revert: <description>` without a
+scope and the PR description contains the line `This reverts commit <sha>.`
 
 Breaking changes: add `!` (e.g. `feat(config)!: rename settings file`) and end
 the PR description with a paragraph starting with the words "BREAKING CHANGE"
@@ -56,7 +59,7 @@ and a colon, explaining the migration.
 
 1. A maintainer approves the first CI run for external contributors.
 2. Title, lint, unit and guard checks run.
-3. A maintainer may add the `run-full-tests` label for all three operating systems.
+3. A maintainer may add the `run-full-tests` label to test on every configured operating system.
 4. The PR is squash-merged into `next` and ships in the next prerelease, later in
    a stable release.
 
@@ -68,8 +71,12 @@ under the [MIT license](LICENSE).
 
 # Maintainer guide
 
-Squash-merge topic PRs. Merge `next` -> `main` and `main` -> `next` with
-**Create a merge commit**. GitHub cannot enforce this per PR.
+| Pull request | Merge with |
+|--------------|------------|
+| Topic branch -> `next` | **Squash and merge** |
+| Release `next` -> `main` | **Create a merge commit** (the only option on `main`) |
+| Hotfix -> `main` | **Create a merge commit** (the only option on `main`) |
+| Back-merge -> `next` | **Create a merge commit** (GitHub also offers squash: do not use it) |
 
 ## Releasing
 
@@ -81,18 +88,19 @@ breaking change since the last release.
 |----------|---------|---------|
 | Testers to try recent work | Run the release on `next` | pre-release `X.Y.Z-alpha.N` |
 | Everything on `next` shipped as stable | PR `next` -> `main` titled `chore: release X.Y.Z`, **merge commit** | stable `X.Y.Z` |
-| An urgent fix without the unreleased work | `hotfix/<topic>` from `main`, PR to `main` with a `fix:` title, **squash** | stable patch |
+| An urgent fix without the unreleased work | `hotfix/<topic>` from `main`, PR to `main` with a `fix:` title, **merge commit** | stable patch |
 
 To delay a stable release, leave the release PR open. After every stable release
 or hotfix, do the [back-merge](#back-merge). Hotfixes work only after 1.0.0
-exists; until then everything goes to `next`.
+exists; until then everything goes to `next`. Every commit in a hotfix must be a
+Conventional Commit, because each one reaches `main`; the `guard` check enforces it.
 
 ### Run a pre-release
 
 - Terminal: `gh workflow run release.yml --ref next`
 - Browser: **Actions** -> **release** -> **Run workflow** -> branch `next`
 
-The run tests on all three systems, calculates the version, builds, attests the
+The run tests on every configured system, calculates the version, builds, attests the
 files, then creates the tag and the GitHub release.
 
 ### If a release run fails
@@ -138,12 +146,14 @@ gh pr create --base next --title "chore: back-merge main into next" \
   --body "Back-merge with conflicts resolved."
 ```
 
-Merge it with a merge commit. Close the conflicting `main` -> `next` PR.
+Merge it with a merge commit. Close the conflicting `main` -> `next` PR if GitHub
+has not already marked it as merged.
 
 ### If it was skipped or squashed
 
-Do the back-merge now, with a merge commit, before the next prerelease. If a
-squashed back-merge left nothing to compare, use the sync branch steps above.
+Do the back-merge now, with a merge commit, before the next prerelease. After a
+squashed one, `main`'s commits are still missing from `next`: open the
+`main` -> `next` PR again, or use the sync branch steps above if it conflicts.
 Check the result with the next prerelease's version number.
 
 ### Future idea: automate with a GitHub App

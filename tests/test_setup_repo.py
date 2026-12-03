@@ -93,8 +93,7 @@ class SetupRepoTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         sets = {s["name"]: s for s in (json.loads(c["body"]) for c in calls if c["body"])}
         base = ["pr-title", "lint", "unit", "guard"]
-        full = [f"full-tests ({o}-latest)" for o in ("ubuntu", "windows", "macos")]
-        expected = {"protect-main": base + ["branch-target"] + full, "protect-next": base}
+        expected = {"protect-main": base + ["branch-target", "full-tests-result"], "protect-next": base}
         self.assertEqual(set(sets), set(expected))
         for name, checks in expected.items():
             ruleset = sets[name]
@@ -103,7 +102,8 @@ class SetupRepoTest(unittest.TestCase):
             self.assertEqual(ruleset["conditions"]["ref_name"]["include"], ["refs/heads/" + name.split("-")[1]])
             self.assertIn("deletion", rules)
             self.assertIn("non_fast_forward", rules)
-            self.assertEqual(rules["pull_request"]["allowed_merge_methods"], ["merge", "squash"])
+            methods = ["merge"] if name == "protect-main" else ["merge", "squash"]
+            self.assertEqual(rules["pull_request"]["allowed_merge_methods"], methods)
             self.assertEqual(rules["pull_request"]["required_approving_review_count"], 0)
             self.assertTrue(rules["pull_request"]["required_review_thread_resolution"])
             got = [c["context"] for c in rules["required_status_checks"]["required_status_checks"]]

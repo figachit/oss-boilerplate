@@ -29,7 +29,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn('"0.0.0-dev"', (ROOT / "app" / "version.py").read_text())
 
     def test_bad_versions_are_rejected(self):
-        for bad in ("", "v1.0.0", "1.0.0.alpha.1"):
+        for bad in ("", "v1.0.0", "1.0.0.alpha.1", "01.0.0", "1.0.0-.", "1.0.0-alpha..1", "1.0.0-01"):
             shutil.rmtree(ROOT / "dist", ignore_errors=True)
             self.assertNotEqual(self.build(bad).returncode, 0, bad)
             self.assertEqual(list((ROOT / "dist").glob("*.pyz")), [], bad)
