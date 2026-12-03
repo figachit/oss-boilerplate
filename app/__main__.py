@@ -6,13 +6,13 @@ from app.version import VERSION
 
 
 def main() -> None:
-    """Print the version for --version, otherwise greet --name (--shout: caps)."""
+    """Print the version for --version, otherwise greet --to (--shout: caps)."""
     parser = argparse.ArgumentParser(prog="app")
-    parser.add_argument("--name", default="World", help="who to greet")
+    parser.add_argument("--to", default="World", help="who to greet")
     parser.add_argument("--shout", action="store_true", help="greet in capitals")
     parser.add_argument("--version", action="version", version=VERSION)
     parser_args = parser.parse_args()
-    greeting = greet(parser_args.name)
+    greeting = greet(parser_args.to)
     print(greeting.upper() if parser_args.shout else greeting)
 
 
