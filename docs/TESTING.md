@@ -5,8 +5,8 @@ Run one scenario at a time; the owner verifies each before the next starts.
 | # | Scenario and steps | Expected | Outcome |
 |---|--------------------|----------|---------|
 | 1 | Read back settings and rulesets; push directly to `main` and `next` | settings match the script; both pushes rejected | passed 2026-12-03, verified by owner |
-| 2 | Same-repo `feat:` PR into `next`, squash-merge | pr-title, branch-target, guard, lint, unit pass; full tests skipped; commit subject = PR title | not run |
-| 3 | PR titled `Added stuff`; PR into `main`; PR editing CHANGELOG.md | pr-title, branch-target, guard fail respectively | not run |
+| 2 | Same-repo `feat:` PR into `next`, squash-merge | pr-title, branch-target, guard, lint, unit pass; full tests skipped; commit subject = PR title | passed 2026-12-03 (PR #1), verified by owner |
+| 3 | PR titled `Added stuff`; PR into `main`; PR editing CHANGELOG.md | pr-title, branch-target, guard fail respectively | passed 2026-12-03 (PRs #2-#4), verified by owner |
 | 4 | Add label `run-full-tests` | Ubuntu, Windows, macOS jobs pass | not run |
 | 5 | `gh workflow run release.yml --ref next` | pre-release `v1.0.0-alpha.1`, three `.pyz` files, version matches, `gh attestation verify` passes | not run |
 | 6 | PR `next` -> `main` `chore: release 1.0.0`, merge commit | `v1.0.0` with files; back-merge reminder in run summary; `next` still exists | not run |
@@ -15,6 +15,9 @@ Run one scenario at a time; the owner verifies each before the next starts.
 | 9 | Conflicting change on `next` and in a hotfix | resolved by following CONTRIBUTING.md "If it conflicts" | not run |
 | 10 | `feat!:` PR into `next`; prerelease | `v2.0.0-alpha.1` | not run |
 | 11 | New repo from the template; run `setup-repo.sh` | scenario 1 passes there; first release run publishes nothing | not run |
+
+Notes: on the first day pushes and pull requests started no workflows until
+Actions was enabled from the banner in the Actions tab.
 
 ## Later, with a second person's account
 
