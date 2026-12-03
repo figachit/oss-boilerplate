@@ -4,7 +4,7 @@ Run one scenario at a time; the owner verifies each before the next starts.
 
 | # | Scenario and steps | Expected | Outcome |
 |---|--------------------|----------|---------|
-| 1 | Read back settings and rulesets; push directly to `main` and `next` | settings match the script; both pushes rejected | not run |
+| 1 | Read back settings and rulesets; push directly to `main` and `next` | settings match the script; both pushes rejected | passed 2026-12-03, verified by owner |
 | 2 | Same-repo `feat:` PR into `next`, squash-merge | pr-title, branch-target, guard, lint, unit pass; full tests skipped; commit subject = PR title | not run |
 | 3 | PR titled `Added stuff`; PR into `main`; PR editing CHANGELOG.md | pr-title, branch-target, guard fail respectively | not run |
 | 4 | Add label `run-full-tests` | Ubuntu, Windows, macOS jobs pass | not run |
