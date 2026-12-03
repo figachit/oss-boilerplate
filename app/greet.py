@@ -1,4 +1,4 @@
-"""Dummy module for practising the contributor workflow."""
+"""Greeting logic for the dummy app."""
 
 
 def greet(name: str) -> str:
