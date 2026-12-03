@@ -45,8 +45,11 @@ starting lowercase, no trailing period.
 | `feat` | new user-facing feature | minor |
 | `fix` | bug fix | patch |
 | `perf` | performance improvement | patch |
-| `revert` | reverting a change | patch |
+| `revert` | reverting a change | patch, see below |
 | `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style` | everything else | none |
+
+Reverts release a patch only if the title is `revert: <description>` without a
+scope and the PR description contains the line `This reverts commit <sha>.`
 
 Breaking changes: add `!` (e.g. `feat(config)!: rename settings file`) and end
 the PR description with a paragraph starting with the words "BREAKING CHANGE"
@@ -106,6 +109,13 @@ by hand: `gh workflow run release.yml --ref main`.
 Dependabot does not update these pins; raise them together by hand and try a
 pre-release. An unpinned preset has already broken a release once.
 
+### If the release PR was squashed
+
+`main` then holds one `chore:` commit and nothing is released. Do not force-push.
+Open a second `next` -> `main` PR with the same title and merge it with
+**Create a merge commit**. The files do not change, but the original commits
+reach `main` and the release runs.
+
 ## Back-merge
 
 **When:** after every release or hotfix on `main`. The release run's summary
@@ -138,12 +148,14 @@ gh pr create --base next --title "chore: back-merge main into next" \
   --body "Back-merge with conflicts resolved."
 ```
 
-Merge it with a merge commit. Close the conflicting `main` -> `next` PR.
+Merge it with a merge commit. Close the conflicting `main` -> `next` PR if GitHub
+has not already marked it as merged.
 
 ### If it was skipped or squashed
 
-Do the back-merge now, with a merge commit, before the next prerelease. If a
-squashed back-merge left nothing to compare, use the sync branch steps above.
+Do the back-merge now, with a merge commit, before the next prerelease. After a
+squashed one, `main`'s commits are still missing from `next`: open the
+`main` -> `next` PR again, or use the sync branch steps above if it conflicts.
 Check the result with the next prerelease's version number.
 
 ### Future idea: automate with a GitHub App
