@@ -1,0 +1,25 @@
+"""Guards on repository configuration that GitHub would otherwise only check late."""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOWS = ROOT / ".github" / "workflows"
+
+
+class RepoConfigTest(unittest.TestCase):
+    def test_no_privileged_triggers(self):
+        files = list(WORKFLOWS.glob("*.yml"))
+        self.assertGreaterEqual(len(files), 4)
+        for f in files:
+            self.assertNotRegex(f.read_text(), r"pull_request_target|issue_comment|workflow_run", f.name)
+
+    def test_title_pattern(self):
+        self.assertIn("subjectPattern: ^(?![A-Z]).+$", (WORKFLOWS / "pr.yml").read_text(encoding="utf-8"))
+
+    def test_release_branches(self):
+        cfg = json.loads((ROOT / ".releaserc.json").read_text())
+        self.assertEqual(cfg["branches"], ["main", {"name": "next", "prerelease": "alpha"}])
+
+    def test_shell_scripts_keep_lf_on_windows(self):
+        self.assertIn("*.sh text eol=lf", (ROOT / ".gitattributes").read_text())

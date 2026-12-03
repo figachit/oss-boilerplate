@@ -1,0 +1,25 @@
+name: full-tests
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  full-tests:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.base_ref == 'main' ||
+      contains(github.event.pull_request.labels.*.name, 'run-full-tests')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: scripts/lint.sh
+        shell: bash
+      - run: scripts/test.sh
+        shell: bash
