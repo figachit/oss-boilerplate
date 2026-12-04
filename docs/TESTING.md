@@ -27,15 +27,14 @@ now allows merge commits only. Promoting only `chore:` changes (PR #12)
 released nothing, as expected. In scenario 11 the new repo ran full tests on all
 three systems, because repo variables are not copied from the template.
 
-## Known issue: stray "breaking change" lines
+## Fixed: stray "breaking change" lines
 
-The release tool's commit parser treats any commit body line that starts with
+The release tool's commit parser treated any commit body line starting with
 "breaking change" as a breaking change, in any letter case and without a colon.
-Squash commits wrap long lines, so ordinary prose can end up there, and a commit
-of any type would then release a major version. In scenario 10 this garbled the
-`v2.0.0-alpha.1` notes; the same text will appear in the `2.0.0` notes unless
-edited by hand. For now CONTRIBUTING.md warns against it. A fix in
-`.releaserc.json` is not decided.
+Squash commits wrap long lines, so ordinary prose could release a major version.
+In scenario 10 this garbled the `v2.0.0-alpha.1` notes. `release.config.cjs` now
+accepts only an uppercase `BREAKING CHANGE:` at the start of a line. Not yet
+confirmed by a release run.
 
 ## Later, with a second person's account
 
