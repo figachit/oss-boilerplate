@@ -33,8 +33,9 @@ The release tool's commit parser treated any commit body line starting with
 "breaking change" as a breaking change, in any letter case and without a colon.
 Squash commits wrap long lines, so ordinary prose could release a major version.
 In scenario 10 this garbled the `v2.0.0-alpha.1` notes. `release.config.cjs` now
-accepts only an uppercase `BREAKING CHANGE:` at the start of a line. Not yet
-confirmed by a release run.
+accepts only an uppercase `BREAKING CHANGE:` at the start of a line. Confirmed
+by release run 47349185575 on `next`: the squash commit of PR #24 had such a
+lower-case line on purpose, and nothing was released.
 
 ## Later, with a second person's account
 
