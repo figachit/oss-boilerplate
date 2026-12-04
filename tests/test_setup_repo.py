@@ -26,7 +26,7 @@ if "/git/ref/heads/" in path:
     if branch not in os.environ["BRANCHES"].split():
         sys.exit(1)
     print("sha-" + branch)
-if path == "repos/o/r/rulesets" and "-X" not in args:
+if path.split("?")[0] == "repos/o/r/rulesets" and "-X" not in args:
     name = args[args.index("--jq") + 1].split('"')[1]
     ids = json.loads(os.environ.get("RULESETS", "{}"))
     if name in ids:
@@ -87,6 +87,12 @@ class SetupRepoTest(unittest.TestCase):
         paths = [a for args, _ in targets for a in args if "/rulesets" in a]
         self.assertEqual(paths, ["repos/o/r/rulesets/1", "repos/o/r/rulesets/2"])
         self.assertTrue(all("PUT" in args for args, _ in targets))
+
+    def test_organization_rulesets_are_not_looked_up(self):
+        """An organization ruleset with the same name must never be picked for update."""
+        _, calls = self.run_script("o/r")
+        lookups = [a for c in calls if "--jq" in c["args"] for a in c["args"] if "/rulesets" in a]
+        self.assertEqual(lookups, ["repos/o/r/rulesets?includes_parents=false"] * 2)
 
     def test_ruleset_content(self):
         result, calls = self.run_script("o/r")

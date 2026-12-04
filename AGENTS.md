@@ -39,7 +39,7 @@ Run lint and tests before proposing a commit. Report failures; do not hide them.
 ## Never touch
 
 - Versions come only from git tags created by CI. Do not edit version fields,
-  `.releaserc.json` or CHANGELOG.md.
+  `release.config.cjs` or CHANGELOG.md.
 - Never create, move or delete tags or releases.
 
 ## CI and security

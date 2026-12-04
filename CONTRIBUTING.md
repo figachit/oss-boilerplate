@@ -53,7 +53,8 @@ scope and the PR description contains the line `This reverts commit <sha>.`
 
 Breaking changes: add `!` (e.g. `feat(config)!: rename settings file`) and end
 the PR description with a paragraph starting with the words "BREAKING CHANGE"
-and a colon, explaining the migration.
+and a colon, explaining the migration. Only the uppercase form with the colon, at
+the start of a line, counts.
 
 ## After you open a PR
 

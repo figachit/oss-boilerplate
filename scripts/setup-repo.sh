@@ -54,7 +54,7 @@ ruleset() {
   local branch=$1 methods=$2 checks="" check id method=POST path="repos/$repo/rulesets"
   shift 2
   for check in "$@"; do checks+="${checks:+,}{\"context\":\"$check\"}"; done
-  id=$(gh api "repos/$repo/rulesets" --jq ".[] | select(.name == \"protect-$branch\") | .id")
+  id=$(gh api "repos/$repo/rulesets?includes_parents=false" --jq ".[] | select(.name == \"protect-$branch\") | .id")
   if [[ -n $id ]]; then method=PUT path="$path/$id"; fi
   gh api -X "$method" "$path" --silent --input - <<JSON
 {

@@ -1,11 +1,20 @@
 """Guards on repository configuration that GitHub would otherwise only check late."""
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = ROOT / ".github" / "workflows"
+
+
+def node(script):
+    """Run script with the release config loaded as `cfg` and return its JSON output."""
+    result = subprocess.run([shutil.which("node"), "-e", 'const cfg = require("./release.config.cjs");' + script],
+                            cwd=ROOT, capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
 
 
 class RepoConfigTest(unittest.TestCase):
@@ -35,9 +44,23 @@ class RepoConfigTest(unittest.TestCase):
     def test_title_pattern(self):
         self.assertIn("subjectPattern: ^(?![A-Z]).+$", (WORKFLOWS / "pr.yml").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(shutil.which("node"), "node is needed to load the release config")
     def test_release_branches(self):
-        cfg = json.loads((ROOT / ".releaserc.json").read_text())
-        self.assertEqual(cfg["branches"], ["main", {"name": "next", "prerelease": "alpha"}])
+        branches = node("console.log(JSON.stringify(cfg.branches))")
+        self.assertEqual(branches, ["main", {"name": "next", "prerelease": "alpha"}])
+
+    @unittest.skipUnless(shutil.which("node"), "node is needed to load the release config")
+    def test_only_an_uppercase_footer_with_colon_is_breaking(self):
+        lines = ["BREAKING CHANGE: renamed", "BREAKING-CHANGE: renamed", "BREAKING CHANGE:",
+                 "breaking change (scenario 10).", "breaking change: no", "BREAKING CHANGE without colon",
+                 "  BREAKING CHANGE: indented", "* BREAKING CHANGE: listed"]
+        matched = node(f"""
+            const plugins = cfg.plugins.filter(p => /commit-analyzer|release-notes/.test(p[0]));
+            console.log(JSON.stringify(plugins.map(([, options]) => {{
+              const pattern = options.parserOpts.notesPattern("BREAKING CHANGE|BREAKING-CHANGE");
+              return {json.dumps(lines)}.filter(line => pattern.test(line));
+            }})))""")
+        self.assertEqual(matched, [lines[:3], lines[:3]])
 
     def test_shell_scripts_keep_lf_on_windows(self):
         self.assertIn("*.sh text eol=lf", (ROOT / ".gitattributes").read_text())
